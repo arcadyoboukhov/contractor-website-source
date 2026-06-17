@@ -1,0 +1,63 @@
+<footer style="background-color: #1a1a1a; color: #999; padding: 60px 20px 30px; margin-top: 80px;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px;">
+            <!-- Product Links -->
+            <div>
+                <h4 style="color: white; margin-bottom: 20px; font-weight: 600;">Product</h4>
+                <ul style="list-style: none; padding: 0;">
+                    
+                    <li><a href="/software" style="color: #999; text-decoration: none;">Software</a></li>
+                    <li><a href="/plans" style="color: #999; text-decoration: none;">Plans & Pricing</a></li>
+                </ul>
+            </div>
+            
+            <!-- Trust & Compliance -->
+            <div>
+                <h4 style="color: white; margin-bottom: 20px; font-weight: 600;">Trust</h4>
+                <ul style="list-style: none; padding: 0;">
+                    
+                    <li><a href="/privacy" style="color: #999; text-decoration: none;">Privacy Policy</a></li>
+                    <li><a href="/terms" style="color: #999; text-decoration: none;">Terms of Service</a></li>
+                </ul>
+            </div>
+            
+            <!-- Resources & Learn -->
+            <div>
+                <h4 style="color: white; margin-bottom: 20px; font-weight: 600;">Resources</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li><a href="/company" style="color: #999; text-decoration: none;">About</a></li>
+                    <li><a href="/request-demo" style="color: #999; text-decoration: none;">Request Demo</a></li>
+                </ul>
+            </div>
+            
+            <!-- Company -->
+            <div>
+                <h4 style="color: white; margin-bottom: 20px; font-weight: 600;">Company</h4>
+                <ul style="list-style: none; padding: 0;">
+                    
+                    <li><a href="/company" style="color: #999; text-decoration: none;">Contact</a></li>
+                    <li><a href="/company" style="color: #999; text-decoration: none;">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Legal & Copyright -->
+        <div style="border-top: 1px solid #333; padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+            <div style="color: #666;">
+                © <span id="year"></span> Ecliptous. All rights reserved.
+            </div>
+            <div style="display: flex; gap: 30px;">
+                <a href="/privacy" style="color: #999; text-decoration: none;">Privacy Policy</a>
+                <a href="/terms" style="color: #999; text-decoration: none;">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script> 
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+  

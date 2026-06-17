@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head.ejs'); %>
+    <title>Request a Demo | Ecliptous</title>
+    <link rel="stylesheet" href="/css/index.css">
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+    <style>
+        main.main-content { padding-top: 80px; }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .section { padding: 60px 20px; max-width: 900px; margin: 0 auto; }
+        .form-container {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 50px;
+            margin-top: 40px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .submit-btn {
+            background-color: #667eea;
+            color: white;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .submit-btn:hover {
+            background-color: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        .section-title { font-size: 2rem; font-weight: 700; color: #333; margin-bottom: 20px; }
+        .info-box {
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/navbar.ejs'); %>
+    
+    <main class="main-content">
+        <section class="hero-section">
+            <h1>Request a Demo</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 0;">See Ecliptous in action. Learn how predictive intelligence can transform your operations.</p>
+        </section>
+        
+        <section class="section">
+            <div class="info-box">
+                <p style="color: #555; margin: 0;"><strong>What to expect:</strong> A brief conversation about your organization's challenges, followed by a personalized walkthrough of Ecliptous tailored to your use case. No pressure, no long sales process.</p>
+            </div>
+            
+            <h2 class="section-title">Tell Us About Your Organization</h2>
+            
+            <form class="form-container" id="demoRequestForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Work Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                
+                <div class="form-group">
+                    <label for="company">Company Name *</label>
+                    <input type="text" id="company" name="company" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="title">Your Title *</label>
+                    <input type="text" id="title" name="title" placeholder="e.g., VP Operations, Engineering Manager" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="industry">Industry</label>
+                    <select id="industry" name="industry">
+                        <option value="">-- Select an industry --</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Finance">Finance & Banking</option>
+                        <option value="Manufacturing">Manufacturing</option>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Consulting">Consulting</option>
+                        <option value="Logistics">Logistics & Supply Chain</option>
+                        <option value="Retail">Retail</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="employees">Company Size</label>
+                    <select id="employees" name="employees">
+                        <option value="">-- Select company size --</option>
+                        <option value="100-500">100-500 employees</option>
+                        <option value="500-1000">500-1,000 employees</option>
+                        <option value="1000-5000">1,000-5,000 employees</option>
+                        <option value="5000+">5,000+ employees</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="interest">Primary Area of Interest *</label>
+                    <select id="interest" name="interest" required>
+                        <option value="">-- Select your primary interest --</option>
+                        <option value="Operations">Operations & Efficiency</option>
+                        <option value="Delivery">Delivery Management</option>
+                        <option value="Workforce">Workforce Planning</option>
+                        <option value="Leadership">Leadership Reporting</option>
+                        <option value="Other">Other / Not Sure</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Tell Us About Your Challenge (Optional)</label>
+                    <textarea id="message" name="message" placeholder="What are your biggest operational challenges right now?"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="privacy" value="yes" required>
+                        I agree to the <a href="/privacy" style="color: #667eea;">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="submit-btn">Request a Demo</button>
+                
+                <p style="font-size: 0.9rem; color: #999; margin-top: 20px;">* Required fields</p>
+            </form>
+            
+            <div style="background: #f9f9f9; padding: 40px; border-radius: 8px; margin-top: 50px; text-align: center;">
+                <h3 style="color: #333; margin-bottom: 15px;">Have a quick question?</h3>
+                <p style="color: #555; margin-bottom: 20px;">Reach out to us at <a href="mailto:hello@ecliptous.com" style="color: #667eea; text-decoration: none; font-weight: 600;">hello@ecliptous.com</a></p>
+            </div>
+        </section>
+    </main>
+    
+    <%- include('../partials/footer.ejs'); %>
+    
+    <script>
+        document.getElementById('demoRequestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                company: document.getElementById('company').value,
+                title: document.getElementById('title').value,
+                industry: document.getElementById('industry').value,
+                employees: document.getElementById('employees').value,
+                interest: document.getElementById('interest').value,
+                message: document.getElementById('message').value
+            };
+            
+            // For now, log the data and show a success message
+            console.log('Demo Request Submitted:', formData);
+            
+            // Show success message
+            alert('Thank you for your interest! We will contact you soon to schedule your demo.');
+            
+            // Reset form
+            this.reset();
+        });
+    </script>
+</body>
+</html>

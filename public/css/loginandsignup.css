@@ -1,0 +1,120 @@
+body {
+    animation: backgroundAnimation 2s ease-in-out infinite alternate;
+    color: #f4f4f4;
+    font-family: 'Playfair Display', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    position: relative; /* to position the canvas correctly */
+  }
+
+  .animated-background {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+  }
+
+  @keyframes backgroundAnimation {
+    0% {
+      background-color: rgba(32, 32, 64, 0.8);
+    }
+    100% {
+      background-color: black;
+    }
+  }
+  @keyframes flashingBackground {
+    0%, 100% {
+      background-color: red;
+    }
+    50% {
+      background-color: black;
+    }
+  }
+
+  .container {
+    background-color: rgba(63, 96, 113, 0.4);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 400px;
+    position: relative; /* to position child elements */
+    z-index: 1; /* ensure it is above the canvas */
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+  
+  button, input {
+    margin: 10px 0;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+  }
+  
+  .google-btn {
+    background-color: #db4437;
+    color: white;
+  }
+  
+  .apple-btn {
+    background-color: black;
+    color: white;
+  }
+  
+  .separator {
+    margin: 20px 0;
+    position: relative;
+  }
+  
+  .separator::before,
+  .separator::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #ccc;
+    align-self: center;
+  }
+  
+  .separator::before {
+    margin-right: 10px;
+  }
+  
+  .separator::after {
+    margin-left: 10px;
+  }
+
+  /* Style for the canvas */
+  canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* So that canvas does not interfere with user interactions */
+    z-index: 0; /* Ensure canvas is behind other elements */
+  }
+
+  .hidden {
+    display: none;
+  }
+  
+  .input-group {
+    display: none; /* Hidden by default */
+    flex-direction: column;
+  }
+  .input-row {
+      display: flex;
+      flex-direction: row;
+      gap: 10px; /* Adds space between rows */
+  }

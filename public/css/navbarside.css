@@ -1,0 +1,71 @@
+#navbar {
+
+
+    width: 100px;
+    background-color: rgba(63, 96, 113, 0.8);
+    height: 50%;
+    position: fixed;
+    top: 50%;
+    left: 0;
+    padding: 20px;
+    box-shadow: 
+        2px 0 5px rgba(0, 0, 0, 0.5), 
+        0 0 20px rgba(255, 255, 255, 0.8), 
+        0 0 30px rgba(0, 0, 0, 0.6), 
+        0 0 40px rgba(0, 0, 0, 0.4), 
+        0 0 50px rgba(0, 0, 0, 0.3); 
+    transform: translateY(-50%);
+    display: flex; /* Add flexbox for alignment */
+    flex-direction: column; /* Stack items vertically */
+    align-items: center; /* Center items */
+    justify-content: center;
+  }
+  
+  #navbar a {
+    display: block; /* Make the entire area clickable */
+    margin: 10px 0; /* Margin between icons */
+    position: relative; /* Position relative for the ::after */
+    overflow: hidden; /* Prevent overflow of the fire effect */
+  }
+  
+  #navbar img {
+    width: 40px; /* Set the icon size */
+    height: 40px; /* Maintain aspect ratio */
+    filter: brightness(0) invert(1); /* Make the icon white */
+  }
+  
+  #navbar a::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px; /* Match icon size */
+    height: 40px; /* Match icon size */
+    background: rgba(255, 255, 255, 0.1); /* Purple color */
+    border-radius: 50%; /* Circle */
+    transform: translate(-50%, -50%) scale(0); /* Start scaled down */
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    z-index: 0; /* Behind the icon */
+    opacity: 0; /* Start invisible */
+  }
+  
+  #navbar a:hover::after {
+    transform: translate(-50%, -50%) scale(1.2); /* Scale to create a fire effect */
+    opacity: 1; /* Make it visible on hover */
+    animation: fire 0.5s infinite alternate; /* Add fire animation */
+  }
+  
+  @keyframes fire {
+    0% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.4);
+    }
+    100% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+  }

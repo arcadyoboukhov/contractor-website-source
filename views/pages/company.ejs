@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head.ejs'); %>
+    <title>Company | Ecliptous</title>
+    <link rel="stylesheet" href="/css/index.css">
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+    <style>
+        main.main-content { padding-top: 80px; }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .section { padding: 60px 20px; max-width: 1200px; margin: 0 auto; text-align: center; }
+        .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 40px; color: #333; }
+    </style>
+</head>
+<body>
+    <%- include('../partials/navbar.ejs'); %>
+    
+    <main class="main-content">
+        <section class="hero-section">
+            <h1>Company</h1>
+            <p style="font-size: 1.2rem; color: #ffffff; text-align: center;">About Ecliptous, our vision, and how to connect with us</p>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title" style="color: #ffffff;">About Ecliptous</h2>
+            <p style="font-size: 1.1rem; color: #dbdbdb; line-height: 1.8; max-width: 900px; text-align: center; margin: 0 auto;">
+                Ecliptous was founded on a simple belief: organizations deserve intelligent insights into their operations, not invasive surveillance. We built a platform that analyzes workflow patterns to deliver predictive intelligence while respecting privacy and maintaining the trust of employees.
+            </p>
+            <p style="font-size: 1.1rem; color: #dbdbdb; line-height: 1.8; max-width: 900px; margin-top: 20px; text-align: center; margin-left: auto; margin-right: auto;">
+                We serve enterprise and mid-market organizations across industries, helping them optimize operations, improve delivery, and plan workforce capacity with confidence.
+            </p>
+        </section>
+        
+        <section class="section" style="background: #f9f9f9;">
+            <h2 class="section-title">Our Vision & Principles</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div style="padding: 30px; background: white; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <h4 style="color: #667eea; margin-bottom: 15px;"><i class="fas fa-lightbulb"></i> Intelligence Over Surveillance</h4>
+                    <p style="color: #555;">We believe organizations need insights, not surveillance. We deliver powerful analytics through aggregated, privacy-respecting analysis.</p>
+                </div>
+                <div style="padding: 30px; background: white; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <h4 style="color: #667eea; margin-bottom: 15px;"><i class="fas fa-handshake"></i> Trust as Foundation</h4>
+                    <p style="color: #555;">Trust between organizations and employees is foundational. Our platform is designed to build trust, not undermine it.</p>
+                </div>
+                <div style="padding: 30px; background: white; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <h4 style="color: #667eea; margin-bottom: 15px;"><i class="fas fa-flask"></i> Evidence-Based Insights</h4>
+                    <p style="color: #555;">Every prediction and insight is backed by rigorous statistical methods and quantified confidence levels.</p>
+                </div>
+                <div style="padding: 30px; background: white; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <h4 style="color: #667eea; margin-bottom: 15px;"><i class="fas fa-users"></i> Human-Centered Design</h4>
+                    <p style="color: #555;">AI augments human judgment. Our insights are designed to empower decision-makers, not automate decisions.</p>
+                </div>
+                <div style="padding: 30px; background: white; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <h4 style="color: #667eea; margin-bottom: 15px;"><i class="fas fa-shield-alt"></i> Privacy by Design</h4>
+                    <p style="color: #555;">Privacy is not a feature we add—it's embedded throughout architecture, from data collection to insight delivery.</p>
+                </div>
+                <div style="padding: 30px; background: white; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <h4 style="color: #667eea; margin-bottom: 15px;"><i class="fas fa-cogs"></i> Continuous Improvement</h4>
+                    <p style="color: #555;">We learn and adapt. Our models improve over time, and we invest in staying at the frontier of predictive analytics.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title" style="color: #ffffff;">Contact Us</h2>
+            <p style="font-size: 1.1rem; color: #cac7c7; line-height: 1.8; margin-bottom: 30px; text-align: center;">
+                Questions, partnerships, or interest in a demo? We'd love to hear from you.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div style="padding: 30px; background: white; border: 1px solid #e0e0e0; border-radius: 8px;">
+                    <h4 style="color: #667eea; margin-bottom: 15px;"><i class="fas fa-envelope"></i> Email</h4>
+                    <p style="color: #ffffff;">
+                        <a href="mailto:hello@ecliptous.com" style="color: #667eea; text-decoration: none; font-weight: 600;">hello@ecliptous.com</a>
+                    </p>
+                </div>
+                <div style="padding: 30px; background: white; border: 1px solid #e0e0e0; border-radius: 8px;">
+                    <h4 style="color: #667eea; margin-bottom: 15px;"><i class="fas fa-calendar"></i> Demo Request</h4>
+                    <p style="color: #555;">
+                        <a href="/request-demo" style="color: #667eea; text-decoration: none; font-weight: 600;">Request a Demo →</a>
+                    </p>
+                </div>
+                <div style="padding: 30px; background: white; border: 1px solid #e0e0e0; border-radius: 8px;">
+                    <h4 style="color: #667eea; margin-bottom: 15px;"><i class="fas fa-briefcase"></i> Partnerships</h4>
+                    <p style="color: #555;">
+                        <a href="mailto:partnerships@ecliptous.com" style="color: #667eea; text-decoration: none; font-weight: 600;">partnerships@ecliptous.com</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section" style="background: #f9f9f9;">
+            <h2 class="section-title">Careers</h2>
+            <p style="font-size: 1.1rem; color: #555; line-height: 1.8; max-width: 900px; text-align: center;">
+                We're building a team of talented people passionate about predictive analytics, enterprise software, and creating ethical intelligence systems. Interested in joining us? Check back soon for open positions, or reach out to <a href="mailto:careers@ecliptous.com" style="color: #667eea; text-decoration: none; font-weight: 600;">careers@ecliptous.com</a>.
+            </p>
+        </section>
+    </main>
+    
+    <%- include('../partials/footer.ejs'); %>
+</body>
+</html>

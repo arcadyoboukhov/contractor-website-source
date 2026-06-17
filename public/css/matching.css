@@ -1,0 +1,252 @@
+body {
+  position: relative;
+  background-color: black;
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none;    /* Firefox */
+  -ms-user-select: none;     /* Internet Explorer/Edge */
+  user-select: none;
+  background-color: black; /* Fallback color */
+  font-family: 'Playfair Display', serif;
+  overflow: hidden; /* Ensure no content overflows */
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/images/landscape-transformed.jpg');  /* Change to your image path */
+  background-size: cover;  /* Cover the entire background */
+  background-position: center;  /* Center the image */
+  background-repeat: no-repeat;  /* Prevent the image from repeating */
+  filter: blur(10px); /* Apply blur effect */
+  z-index: -1; /* Place behind the content */
+  transition: filter 10s ease-in-out; /* Smooth transition for the blur effect */
+}
+
+/* Optionally, on hover, reduce the blur */
+body:hover::before {
+  filter: blur(2px); /* Reduce blur on hover */
+}
+
+
+
+  .container {
+  position: relative;
+  height: 100vh; /* Full viewport height */
+}
+
+@keyframes glow {
+  0% {
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 
+                  0 0 30px rgba(0, 0, 255, 0.6);
+  }
+  50% {
+      box-shadow: 0 0 40px rgba(255, 255, 255, 1), 
+                  0 0 70px rgba(0, 0, 255, 1);
+  }
+  100% {
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 
+                  0 0 30px rgba(0, 0, 255, 0.6);
+  }
+}
+
+@keyframes glow-green {
+  0% { box-shadow: 0 0 20px rgba(0, 255, 0, 0.6); }
+  50% { box-shadow: 0 0 40px rgba(0, 255, 0, 1); }
+  100% { box-shadow: 0 0 20px rgba(0, 255, 0, 0.6); }
+}
+
+@keyframes glow-red {
+  0% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.6); }
+  50% { box-shadow: 0 0 40px rgba(255, 0, 0, 1); }
+  100% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.6); }
+}
+
+@keyframes glow-white {
+  0% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.6); }
+  50% { box-shadow: 0 0 40px rgba(255, 255, 255, 1); }
+  100% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.6); }
+}
+
+.glow-default {
+  animation: glow 1.5s infinite alternate;
+  background-color: rgba(80, 80, 160, 0.4);
+}
+
+.glow-green {
+  animation: glow-green 1.5s infinite alternate;
+  background-color: rgba(0, 255, 0, 0.2);
+}
+
+.glow-red {
+  animation: glow-red 1.5s infinite alternate;
+  background-color: rgba(255, 0, 0, 0.2); /* Red with the same transparency */
+
+}
+
+.glow-white {
+  animation: glow-white 1.5s infinite alternate;
+  background-color: rgba(255, 255, 255, 0.2); /* White with the same transparency */
+}
+
+#rows {
+    display: flex;
+    flex-direction: row; /* Ensure the content inside the modal is in a column */
+    align-items: center;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#card {
+  visibility: hidden; /* Hidden by default */
+  opacity: 0; /* Make it invisible */
+  transition: visibility 0s, opacity 0.5s ease; /* Smooth transition */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 450px;
+  height: 600px;
+  border-radius: 10px 20px 30px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+
+
+
+#image {
+ height: 40%;
+ width: 60%;
+ margin: 10px;
+ background-color: white;
+ display: flex;             /* Enable Flexbox */
+ justify-content: center;   /* Center horizontally */
+ align-items: center;       /* Center vertically */
+}
+  #name {
+    color: white;
+    justify-content: center;
+    text-align: center;
+    font-size: 20px;
+    text-shadow: 
+  0 0 10px rgba(255, 255, 255, 1), /* Intense white glow effect */
+  0 0 20px rgba(255, 255, 255, 0.8), 
+  0 0 30px rgba(0, 0, 0, 0.6),
+  0 0 40px rgba(0, 0, 0, 0.4),
+  0 0 50px rgba(0, 0, 0, 0.3);
+  }
+  #stars {
+    color: orange;
+    text-align: center;
+    font-size: 20px;
+  }
+  .datapoints {
+    color: white;
+    font-size: 10px;
+  }
+  #data {
+    display: flex;
+    flex-direction: row; /* Stack items vertically */
+    width: 100%; /* Ensure it uses the full width */
+    justify-content: center;
+    text-align: center;
+    
+/* Extreme glow effect around the text */
+text-shadow: 
+   /* Intense white glow effect */
+  0 0 20px rgba(255, 255, 255, 0.8), 
+  0 0 30px rgba(0, 0, 0, 0.6),
+  0 0 40px rgba(0, 0, 0, 0.4),
+  0 0 50px rgba(0, 0, 0, 0.3);
+  }
+
+  .data-row {
+    display: flex;
+    flex-direction: column;
+    margin-right: 30px;
+    justify-content: space-between; /* Distribute space evenly between items */
+  }
+  #discription {
+color: white; /* Setting text color for better visibility */
+font-size: 14px; /* Adjust font size for readability */
+width: 90%; /* Fill width with some padding */
+max-width: 300px; /* Prevent overflow by setting a max width */
+height: auto; /* Let height adjust according to content */
+margin: 10px 0; /* Space it from the other elements */
+overflow: hidden; /* Hide overflow */
+text-overflow: ellipsis; /* Add ellipsis for overflowing text */
+word-wrap: break-word; /* Break long words that might overflow */
+white-space: normal; /* Allow text wrapping */
+
+/* Extreme glow effect around the text */
+text-shadow: 
+   /* Intense white glow effect */
+  0 0 20px rgba(255, 255, 255, 0.8), 
+  0 0 30px rgba(0, 0, 0, 0.6),
+  0 0 40px rgba(0, 0, 0, 0.4),
+  0 0 50px rgba(0, 0, 0, 0.3);
+}
+#keyknow {
+color: white;
+text-shadow: 
+  0 0 10px rgba(255, 255, 255, 1), /* Intense white glow effect */
+  0 0 20px rgba(255, 255, 255, 0.8), 
+  0 0 30px rgba(0, 0, 0, 0.6),
+  0 0 40px rgba(0, 0, 0, 0.4),
+  0 0 50px rgba(0, 0, 0, 0.3);
+}
+#price {
+color: white;
+text-shadow: 
+  0 0 10px rgba(255, 255, 255, 1), /* Intense white glow effect */
+  0 0 20px rgba(255, 255, 255, 0.8), 
+  0 0 30px rgba(0, 0, 0, 0.6),
+  0 0 40px rgba(0, 0, 0, 0.4),
+  0 0 50px rgba(0, 0, 0, 0.3);
+}
+
+button {
+    background-color: rgba(132,165,180, 0.8); /* Button background color */
+    border: none; /* No border */
+    color: white; /* Text color */
+    padding: 15px 30px; /* Top-bottom, left-right padding */
+    text-align: center; /* Center align text */
+    text-decoration: none; /* Remove underline from text */
+    display: inline-block; /* Allows width and height */
+    font-size: 1.5em; /* Button text size */
+    margin: 20px auto; /* Margin to adjust space around the button */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: background-color 0.3s, box-shadow 0.3s; /* Smooth background color change and box-shadow */
+    box-shadow: 0 0 5px rgba(132,165,180, 0.8), /* Inner glow */
+                0 0 10px rgba(132,165,180, 0.6), /* Medium glow */
+                0 0 15px rgba(132,165,180, 0.4), /* Outer glow */
+                0 0 20px rgba(132,165,180, 0.2); /* Extreme outer glow */
+}
+    button:hover {
+      color: black;
+      background-color: rgba(255, 255, 255, 1); /* White button on hover */
+      box-shadow: 0 0 10px rgba(255, 255, 255, 1), /* Increased inner glow */
+                  0 0 20px rgba(255, 255, 255, 0.8), /* Increased medium glow */
+                  0 0 30px rgba(255, 255, 255, 0.6), /* Increased outer glow */
+                  0 0 40px rgba(255, 255, 255, 0.3); /* Increased extreme outer glow */
+      
+  }

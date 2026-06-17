@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head.ejs'); %>
+    <title>Ecliptous</title>
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+    <style>
+        main.main-content {
+            padding-top: 80px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+        
+        .hero-section .subheadline {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 16px 48px;
+            background-color: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: #b7b5b5;
+            text-align: center;
+        }
+        
+        .problem-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .problem-item {
+            padding: 30px;
+            background: #f9f9f9;
+            color: black;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+        
+        .problem-item h3 {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .capabilities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .capability-card {
+            padding: 30px;
+            background: white;
+            color: black;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .capability-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        
+        .capability-card i {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .capability-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .trust-section {
+            background: #f5f5f5;
+        }
+        
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+        
+        .trust-item {
+            padding: 30px;
+            background: white;
+            color: black;
+            border-radius: 8px;
+        }
+        
+        .trust-item h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .footer-cta {
+            text-align: center;
+            padding: 60px 20px;
+            background: #f9f9f9;
+        }
+        
+        .footer-cta h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/navbar.ejs'); %>
+    
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1>Work Smarter. Automatically.</h1>
+            <p class="subheadline">Ecliptous observes, learns, and optimizes your workflow—no task input required, 100% local AI processing.</p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 40px;">
+                <a href="#features" class="cta-button">Learn How</a>
+                <a href="/platform" style="display: inline-block; padding: 16px 48px; background-color: transparent; color: white; text-decoration: none; border: 2px solid white; border-radius: 4px; font-weight: 600; font-size: 1.1rem; cursor: pointer;">See It in Action</a>
+            </div>
+        </section>
+        
+        <!-- Features Section -->
+        <section class="section" id="features">
+            <h2 class="section-title">Key Features</h2>
+            <div class="capabilities">
+                <div class="capability-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>Automatic Task Recognition</h3>
+                    <p>Automatically identifies and clusters work without manual input.</p>
+                </div>
+                <div class="capability-card">
+                    <i class="fas fa-sync-alt"></i>
+                    <h3>Autonomous Session Management</h3>
+                    <p>Segments your work into sessions and tracks focus trends in the background.</p>
+                </div>
+                <div class="capability-card">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>Efficiency & Productivity Analysis</h3>
+                    <p>Measures task completion, context switching, and workflow efficiency.</p>
+                </div>
+                
+                <div class="capability-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Predictive Work Intelligence</h3>
+                    <p>Forecasts completion times, potential bottlenecks, and risk areas before they happen.</p>
+                </div>
+                <div class="capability-card" style="visibility: hidden;">
+                    <i class="fas fa-check"></i>
+                </div>
+                
+               
+               
+            </div>
+        </section>
+        
+        <!-- Progress Signals Section -->
+        <section class="section" style="background: #f9f9f9;">
+            <h2 class="section-title">Progress Signals & Insights</h2>
+            <p style="text-align: center; color: #555; margin-bottom: 50px; font-size: 1.1rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Automatically generated visualizations of workflow efficiency, session intensity, and task completion trends—all computed locally on your device.
+            </p>
+            <div class="capabilities">
+                <div class="capability-card">
+                    <i class="fas fa-sun"></i>
+                    <h3>Peak Focus Hours</h3>
+                    <p>Identifies when you're most productive and effective at deep work.</p>
+                </div>
+                <div class="capability-card">
+                    <i class="fas fa-hourglass-half"></i>
+                    <h3>Most Productive Session Durations</h3>
+                    <p>Discovers your optimal work session length for maximum output.</p>
+                </div>
+                <div class="capability-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Predicted Task Completion Time</h3>
+                    <p>Estimates how long tasks will take based on historical patterns.</p>
+                </div>
+                <div class="capability-card">
+                    <i class="fas fa-chart-area"></i>
+                    <h3>Efficiency Trends vs Historical</h3>
+                    <p>Compare current performance against your baseline and long-term patterns.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Why It's Different -->
+        <section class="section">
+            <h2 class="section-title">Why Ecliptous Is Different</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto;">
+                <div style="padding: 30px; background: white; border-left: 4px solid #667eea; border-radius: 4px;">
+                    <h4 style="color: #667eea; margin-bottom: 10px;"><strong>Fully Autonomous</strong></h4>
+                    <p style="color: #555;">Zero manual input needed. Start it and forget it—Ecliptous works in the background learning your patterns automatically.</p>
+                </div>
+                <div style="padding: 30px; background: white; border-left: 4px solid #667eea; border-radius: 4px;">
+                    <h4 style="color: #667eea; margin-bottom: 10px;"><strong>100% Local Processing</strong></h4>
+                    <p style="color: #555;">All inference runs on your device. No data leaves your machine. Complete control, complete privacy.</p>
+                </div>
+           
+            </div>
+        </section>
+        
+      
+        
+        <!-- Trust & Architecture Signal -->
+        <section class="section">
+            <h2 class="section-title">Built on Trust</h2>
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <h3><i class="fas fa-shield-alt"></i> Privacy-Aware</h3>
+                    <p>On-device tracking keeps raw signals local; only aggregated insights leave the device.</p>
+                </div>
+                <div class="trust-item">
+                    <h3><i class="fas fa-network-wired"></i> Pattern-Based</h3>
+                    <p>Insights derived from aggregate behavioral patterns, never from individual surveillance.</p>
+                </div>
+                <div class="trust-item">
+                    <h3><i class="fas fa-check-circle"></i> Non-Intrusive</h3>
+                    <p>Lightweight on-device inference with minimal footprint; permissions stay scoped to workflow signals.</p>
+                </div>
+            </div>
+        </section>
+        
+        
+        <!-- Free Software Download -->
+        <section class="section">
+            <h2 class="section-title">Download the Free Version</h2>
+            <p style="text-align: center; color: #fffdfd; margin-bottom: 50px; font-size: 1.1rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+                Start using Ecliptous immediately. The free version includes the core intelligence agent for a single device.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; margin-bottom: 50px;">
+                <!-- Windows Download -->
+                <div style="padding: 30px; background: white; border: 1px solid #e0e0e0; border-radius: 8px; text-align: center;">
+                    <i class="fab fa-windows" style="font-size: 3rem; color: #667eea; margin-bottom: 15px; display: block;"></i>
+                    <h4 style="color: #333; margin-bottom: 10px;">Windows</h4>
+                    <p style="color: #999; margin-bottom: 15px; font-size: 0.9rem;">Version 1.0.0 • 128 MB</p>
+                    <p style="color: #555; margin-bottom: 20px; font-size: 0.95rem;">Windows 10/11 (64-bit)</p>
+                    <a href="#" style="display: inline-block; padding: 12px 28px; background: #667eea; color: white; text-decoration: none; border-radius: 4px; font-weight: 600; transition: all 0.3s; border: none; cursor: pointer;">Download</a>
+                </div>
+        
+            </div>
+            <p style="text-align: center; color: #999;"><a href="/software" style="color: #667eea; text-decoration: none; font-weight: 600;">View full software details and specs →</a></p>
+        </section>
+        
+        <!-- Final CTA -->
+        <section class="footer-cta">
+            <h2>No manual input. No cloud required. All your work, optimized by local AI.</h2>
+            <p style="color: #999; margin-bottom: 30px; font-size: 1.05rem;">Ecliptous: The autonomous co-pilot for your workflow.</p>
+            <a href="#features" class="cta-button">Get Started Free</a>
+        </section>
+    </main>
+    
+    <%- include('../partials/footer.ejs'); %>
+</body>
+</html>

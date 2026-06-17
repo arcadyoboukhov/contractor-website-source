@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head.ejs'); %>
+    <title>Plans & Pricing | Ecliptous</title>
+    <link rel="stylesheet" href="/css/index.css">
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+    <style>
+        main.main-content { padding-top: 80px; }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .section { padding: 60px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 40px; color: #ffffff; }
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .pricing-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .pricing-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-color: #667eea;
+            transform: translateY(-5px);
+        }
+        .pricing-card.featured {
+            border: 2px solid #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        .pricing-header {
+            padding: 40px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .pricing-card.featured .pricing-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .plan-name { font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; }
+        .plan-description { font-size: 0.95rem; opacity: 0.9; }
+        .pricing-body {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+            flex-grow: 1;
+        }
+        .plan-features li {
+            padding: 12px 0;
+            color: #555;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .plan-features li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .plan-features li.unavailable {
+            color: #999;
+            opacity: 0.6;
+        }
+        .plan-features li.unavailable:before {
+            content: "✗ ";
+            color: #ccc;
+        }
+        .plan-cta {
+            display: inline-block;
+            padding: 14px 30px;
+            background-color: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            align-self: flex-start;
+        }
+        .plan-cta:hover {
+            background-color: #5568d3;
+            transform: translateY(-2px);
+        }
+        .comparison-section {
+            margin-top: 60px;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .comparison-table th {
+            background: #f9f9f9;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .comparison-table td {
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+            color: #555;
+        }
+        .comparison-table tr:hover {
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../partials/navbar.ejs'); %>
+    
+    <main class="main-content">
+        <section class="hero-section">
+            <h1>Plans & Pricing</h1>
+            <p style="font-size: 1.2rem;">Start free. Upgrade when you need advanced AI insights.</p>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Find Your Plan</h2>
+            
+            <div class="pricing-container">
+                <!-- Free Plan -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="plan-name">Free</div>
+                        <div class="plan-description">Get started, no credit card required</div>
+                    </div>
+                    <div class="pricing-body">
+                        <p style="font-size: 2rem; font-weight: 700; color: #667eea; margin: 0;">$0</p>
+                        <p style="font-size: 0.95rem; color: #666; margin-top: 5px;">Forever free</p>
+                        
+                        <ul class="plan-features">
+                            <li>Core task tracking</li>
+                            <li>Basic progress visibility</li>
+                            <li>Limited AI insights</li>
+                            <li>Local analytics</li>
+                            <li>Single-device use</li>
+                            <li class="unavailable">Advanced forecasting</li>
+                            <li class="unavailable">Historical analysis (90-day limit)</li>
+                            <li class="unavailable">Enterprise controls</li>
+                        </ul>
+                        
+                        <a href="/software" class="plan-cta">Download Free</a>
+                    </div>
+                </div>
+                
+                <!-- Paid Plan -->
+                <div class="pricing-card featured">
+                    <div class="pricing-header">
+                        <div class="plan-name">Professional</div>
+                        <div class="plan-description">For serious productivity optimization</div>
+                    </div>
+                    <div class="pricing-body">
+                        <p style="font-size: 2rem; font-weight: 700; color: #667eea; margin: 0;">Coming Soon</p>
+                        <p style="font-size: 0.95rem; color: #666; opacity: 0.9; margin-top: 5px;">Available in the near future</p>
+                        
+                        <ul class="plan-features">
+                            <li>Full AI analysis engine</li>
+                            <li>Predictive insights & forecasting</li>
+                            <li>Unlimited Historical trend analysis</li>
+                            <li>Advanced dashboards</li>
+                            <li>Priority updates</li>
+                            <li>API access</li>
+                            <li>Up to 10 team members</li>
+                            <li>Priority support</li>
+                        </ul>
+                        
+                        <a href="/request-demo" class="plan-cta">Start Free Trial</a>
+                    </div>
+                </div>
+                
+                <!-- Enterprise Plan -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="plan-name">Enterprise</div>
+                        <div class="plan-description">For teams and organizations</div>
+                    </div>
+                    <div class="pricing-body">
+                        <p style="font-size: 2rem; font-weight: 700; color: #667eea; margin: 0;">Custom</p>
+                        <p style="font-size: 0.95rem; color: #666; margin-top: 5px;">Based on your needs</p>
+                        
+                        <ul class="plan-features">
+                            <li>Everything in Professional</li>
+                            <li>Custom AI model configurations</li>
+                            <li>Team & organizational aggregation</li>
+                            <li>Deployment controls & flexibility</li>
+                            <li>Compliance & security alignment</li>
+                            <li>Custom integrations</li>
+                            <li>Dedicated support & SLAs</li>
+                            <li>On-premises deployment option</li>
+                        </ul>
+                        
+                        <a href="/request-demo" class="plan-cta">Contact Sales</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section comparison-section">
+            <h2 class="section-title">Detailed Comparison</h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">Feature</th>
+                        <th style="width: 23%;">Free</th>
+                        <th style="width: 23%;">Professional</th>
+                        <th style="width: 24%;">Enterprise</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Core Features</strong></td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>Task Tracking</td>
+                        <td style="color: #667eea;">✓</td>
+                        <td style="color: #667eea;">✓</td>
+                        <td style="color: #667eea;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Basic Analytics</td>
+                        <td style="color: #667eea;">✓</td>
+                        <td style="color: #667eea;">✓</td>
+                        <td style="color: #667eea;">✓</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AI Capabilities</strong></td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>Pattern Recognition</td>
+                        <td>Limited</td>
+                        <td style="color: #667eea;">✓</td>
+                        <td style="color: #667eea;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Predictive Forecasting</td>
+                        <td>Limited</td>
+                        <td style="color: #667eea;">✓</td>
+                        <td style="color: #667eea;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Drift Detection</td>
+                        <td>Limited</td>
+                        <td style="color: #667eea;">✓</td>
+                        <td style="color: #667eea;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Trend Learning</td>
+                        <td>Limited</td>
+                        <td style="color: #667eea;">✓</td>
+                        <td style="color: #667eea;">✓</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Data & History</strong></td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>Data Retention</td>
+                        <td>90 days</td>
+                        <td>Unlimited</td>
+                        <td>Custom</td>
+                    </tr>
+                    <tr>
+                        <td>Historical Analysis</td>
+                        <td style="color: #ccc;">✗</td>
+                        <td style="color: #667eea;">✓</td>
+                        <td style="color: #667eea;">✓</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Deployment</strong></td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>Desktop Install</td>
+                        <td style="color: #667eea;">✓</td>
+                        <td style="color: #667eea;">✓</td>
+                        <td style="color: #667eea;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Cloud Sync</td>
+                        <td style="color: #ccc;">✗</td>
+                        <td style="color: #667eea;">✓</td>
+                        <td style="color: #667eea;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Custom Data Collection</td>
+                        <td style="color: #ccc;">✗</td>
+                        <td style="color: #ccc;">✗</td>
+                        <td style="color: #667eea;">✓</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Team & Integration</strong></td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>Team Members</td>
+                        <td>1</td>
+                        <td>10</td>
+                        <td>Unlimited</td>
+                    </tr>
+                    <tr>
+                        <td>API Access</td>
+                        <td style="color: #ccc;">✗</td>
+                        <td style="color: #667eea;">✓</td>
+                        <td style="color: #667eea;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Custom Integrations</td>
+                        <td style="color: #ccc;">✗</td>
+                        <td style="color: #ccc;">✗</td>
+                        <td style="color: #667eea;">✓</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Support</strong></td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>Community Support</td>
+                        <td style="color: #667eea;">✓</td>
+                        <td style="color: #667eea;">✓</td>
+                        <td style="color: #667eea;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Priority Support</td>
+                        <td style="color: #ccc;">✗</td>
+                        <td style="color: #667eea;">✓</td>
+                        <td style="color: #667eea;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Dedicated Support</td>
+                        <td style="color: #ccc;">✗</td>
+                        <td style="color: #ccc;">✗</td>
+                        <td style="color: #667eea;">✓</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section class="section" style="background: #f9f9f9;">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div style="padding: 25px; background: white; border-radius: 8px; margin-bottom: 20px;">
+                    <h4 style="color: #667eea; margin-bottom: 10px;">Can I upgrade or downgrade my plan?</h4>
+                    <p style="color: #555; margin: 0;">Yes. You can change your plan at any time. Upgrades take effect immediately, and downgrades apply at your next billing cycle.</p>
+                </div>
+                
+                <div style="padding: 25px; background: white; border-radius: 8px; margin-bottom: 20px;">
+                    <h4 style="color: #667eea; margin-bottom: 10px;">Is there a free trial for Professional?</h4>
+                    <p style="color: #555; margin: 0;">Yes. Start a 14-day free trial of the Professional plan with full access to all features. No credit card required to start.</p>
+                </div>
+                
+                <div style="padding: 25px; background: white; border-radius: 8px; margin-bottom: 20px;">
+                    <h4 style="color: #667eea; margin-bottom: 10px;">What's included in Enterprise pricing?</h4>
+                    <p style="color: #555; margin: 0;">Enterprise pricing is custom based on your organization size, deployment model, support needs, and feature requirements. Contact our sales team for a quote.</p>
+                </div>
+                
+                <div style="padding: 25px; background: white; border-radius: 8px; margin-bottom: 20px;">
+                    <h4 style="color: #667eea; margin-bottom: 10px;">Do you offer discounts for annual billing?</h4>
+                    <p style="color: #555; margin: 0;">Yes. Professional plans billed annually receive a 15% discount compared to monthly billing.</p>
+                </div>
+                
+            </div>
+        </section>
+        
+        <section class="section" style="text-align: center;">
+            <h2 class="section-title">Questions About Plans?</h2>
+            <p style="font-size: 1.1rem; color: #c6c0c0; margin-bottom: 30px;">
+                Our team can help you choose the right plan and answer any questions.
+            </p>
+            <a href="/request-demo" style="display: inline-block; padding: 16px 48px; background-color: #667eea; color: white; text-decoration: none; border-radius: 4px; font-weight: 600; font-size: 1.1rem;">Contact Sales</a>
+        </section>
+    </main>
+    
+    <%- include('../partials/footer.ejs'); %>
+</body>
+</html>
